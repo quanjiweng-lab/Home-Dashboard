@@ -1,0 +1,809 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 110;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		8BDA005D30A32370000CF0D3 /* classic winner.wav in Resources */ = {isa = PBXBuildFile; fileRef = 8BDA005630A32366000CF0D3 /* classic winner.wav */; };
+		8BDA005E30A32370000CF0D3 /* digital clock digital alarm buzzer.wav in Resources */ = {isa = PBXBuildFile; fileRef = 8BDA005730A32366000CF0D3 /* digital clock digital alarm buzzer.wav */; };
+		8BDA005F30A32370000CF0D3 /* morning clock.wav in Resources */ = {isa = PBXBuildFile; fileRef = 8BDA005830A32366000CF0D3 /* morning clock.wav */; };
+		8BDA006030A32370000CF0D3 /* retro game emergency.wav in Resources */ = {isa = PBXBuildFile; fileRef = 8BDA005930A32366000CF0D3 /* retro game emergency.wav */; };
+		8BDA006130A32370000CF0D3 /* slot machine payout.wav in Resources */ = {isa = PBXBuildFile; fileRef = 8BDA005A30A32366000CF0D3 /* slot machine payout.wav */; };
+		8BDA006230A32370000CF0D3 /* vintage warning.wav in Resources */ = {isa = PBXBuildFile; fileRef = 8BDA005B30A32366000CF0D3 /* vintage warning.wav */; };
+		DA5B00000000000000000001 /* DashboardWidget.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = DA5B00000000000000000005 /* DashboardWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		DA5B00000000000000000002 /* LunarDateFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA5B00000000000000000006 /* LunarDateFormatter.swift */; };
+		DA6C00000000000000000002 /* AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA6C00000000000000000001 /* AppLanguage.swift */; };
+		DA6C00000000000000000004 /* WeatherModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA6C00000000000000000003 /* WeatherModel.swift */; };
+		DA6C00000000000000000006 /* WeatherWidgetCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA6C00000000000000000005 /* WeatherWidgetCache.swift */; };
+		DA6C00000000000000000008 /* WeatherIconStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA6C00000000000000000007 /* WeatherIconStyle.swift */; };
+		DA7C00000000000000000009 /* WatchWeatherSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA7C00000000000000000008 /* WatchWeatherSnapshot.swift */; };
+		DA7C0000000000000000000A /* WatchWeatherSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA7C00000000000000000008 /* WatchWeatherSnapshot.swift */; };
+		DA7C0000000000000000000B /* DashboardWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = DA7C00000000000000000003 /* DashboardWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		DA7C0000000000000000000C /* DashboardWatchWidget.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = DA7C00000000000000000004 /* DashboardWatchWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		DA5B00000000000000000003 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8BD628043088512B00C018DA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DA5B00000000000000000009;
+			remoteInfo = DashboardWidget;
+		};
+		DA7C00000000000000000011 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8BD628043088512B00C018DA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DA7C00000000000000000001;
+			remoteInfo = DashboardWatch;
+		};
+		DA7C00000000000000000012 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8BD628043088512B00C018DA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DA7C00000000000000000002;
+			remoteInfo = DashboardWatchWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		DA5B00000000000000000004 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = "";
+			dstSubfolder = PlugIns;
+			files = (
+				DA5B00000000000000000001 /* DashboardWidget.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+		};
+		DA7C0000000000000000000D /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolder = Product;
+			files = (
+				DA7C0000000000000000000B /* DashboardWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+		};
+		DA7C0000000000000000000E /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = "";
+			dstSubfolder = PlugIns;
+			files = (
+				DA7C0000000000000000000C /* DashboardWatchWidget.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		8B9FFB463088ADDF00377F32 /* Home--Dashboard-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "Home--Dashboard-Info.plist"; sourceTree = "<group>"; };
+		8BD6280C3088512B00C018DA /* Home Dashboard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Home Dashboard.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		8BDA005630A32366000CF0D3 /* classic winner.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "classic winner.wav"; sourceTree = "<group>"; };
+		8BDA005730A32366000CF0D3 /* digital clock digital alarm buzzer.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "digital clock digital alarm buzzer.wav"; sourceTree = "<group>"; };
+		8BDA005830A32366000CF0D3 /* morning clock.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "morning clock.wav"; sourceTree = "<group>"; };
+		8BDA005930A32366000CF0D3 /* retro game emergency.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "retro game emergency.wav"; sourceTree = "<group>"; };
+		8BDA005A30A32366000CF0D3 /* slot machine payout.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "slot machine payout.wav"; sourceTree = "<group>"; };
+		8BDA005B30A32366000CF0D3 /* vintage warning.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "vintage warning.wav"; sourceTree = "<group>"; };
+		DA5B00000000000000000005 /* DashboardWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DashboardWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		DA5B00000000000000000006 /* LunarDateFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LunarDateFormatter.swift; path = "Home  Dashboard/LunarDateFormatter.swift"; sourceTree = "<group>"; };
+		DA6C00000000000000000001 /* AppLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppLanguage.swift; path = "Home  Dashboard/AppLanguage.swift"; sourceTree = "<group>"; };
+		DA6C00000000000000000003 /* WeatherModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WeatherModel.swift; path = "Home  Dashboard/WeatherModel.swift"; sourceTree = "<group>"; };
+		DA6C00000000000000000005 /* WeatherWidgetCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WeatherWidgetCache.swift; path = "Home  Dashboard/WeatherWidgetCache.swift"; sourceTree = "<group>"; };
+		DA6C00000000000000000007 /* WeatherIconStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WeatherIconStyle.swift; path = "Home  Dashboard/WeatherIconStyle.swift"; sourceTree = "<group>"; };
+		DA7C00000000000000000003 /* DashboardWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DashboardWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DA7C00000000000000000004 /* DashboardWatchWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DashboardWatchWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		DA7C00000000000000000008 /* WatchWeatherSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WatchWeatherSnapshot.swift; path = "Home  Dashboard/WatchWeatherSnapshot.swift"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		DA5B00000000000000000007 /* Exceptions for "DashboardWidget" folder in "DashboardWidget" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = DA5B00000000000000000009 /* DashboardWidget */;
+		};
+		DA7C00000000000000000007 /* Exceptions for "DashboardWatchWidget" folder in "DashboardWatchWidget" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = DA7C00000000000000000002 /* DashboardWatchWidget */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		8BD6280E3088512B00C018DA /* Home  Dashboard */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "Home  Dashboard";
+			sourceTree = "<group>";
+		};
+		DA5B00000000000000000008 /* DashboardWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				DA5B00000000000000000007 /* Exceptions for "DashboardWidget" folder in "DashboardWidget" target */,
+			);
+			path = DashboardWidget;
+			sourceTree = "<group>";
+		};
+		DA7C00000000000000000005 /* DashboardWatch */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = DashboardWatch;
+			sourceTree = "<group>";
+		};
+		DA7C00000000000000000006 /* DashboardWatchWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				DA7C00000000000000000007 /* Exceptions for "DashboardWatchWidget" folder in "DashboardWatchWidget" target */,
+			);
+			path = DashboardWatchWidget;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8BD628093088512B00C018DA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		8BD628033088512B00C018DA = {
+			isa = PBXGroup;
+			children = (
+				8BDA005C30A32366000CF0D3 /* Sounds */,
+				8B9FFB463088ADDF00377F32 /* Home--Dashboard-Info.plist */,
+				8BD6280E3088512B00C018DA /* Home  Dashboard */,
+				DA5B00000000000000000008 /* DashboardWidget */,
+				DA7C00000000000000000005 /* DashboardWatch */,
+				DA7C00000000000000000006 /* DashboardWatchWidget */,
+				DA7C00000000000000000008 /* WatchWeatherSnapshot.swift */,
+				DA6C00000000000000000001 /* AppLanguage.swift */,
+				DA6C00000000000000000003 /* WeatherModel.swift */,
+				DA6C00000000000000000005 /* WeatherWidgetCache.swift */,
+				DA6C00000000000000000007 /* WeatherIconStyle.swift */,
+				DA5B00000000000000000006 /* LunarDateFormatter.swift */,
+				8BD6280D3088512B00C018DA /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		8BD6280D3088512B00C018DA /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				DA5B00000000000000000005 /* DashboardWidget.appex */,
+				DA7C00000000000000000003 /* DashboardWatch.app */,
+				DA7C00000000000000000004 /* DashboardWatchWidget.appex */,
+				8BD6280C3088512B00C018DA /* Home Dashboard.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		8BDA005C30A32366000CF0D3 /* Sounds */ = {
+			isa = PBXGroup;
+			children = (
+				8BDA005630A32366000CF0D3 /* classic winner.wav */,
+				8BDA005730A32366000CF0D3 /* digital clock digital alarm buzzer.wav */,
+				8BDA005830A32366000CF0D3 /* morning clock.wav */,
+				8BDA005930A32366000CF0D3 /* retro game emergency.wav */,
+				8BDA005A30A32366000CF0D3 /* slot machine payout.wav */,
+				8BDA005B30A32366000CF0D3 /* vintage warning.wav */,
+			);
+			path = Sounds;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		8BD6280B3088512B00C018DA /* Home Dashboard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8BD628173088512E00C018DA /* Build configuration list for PBXNativeTarget "Home Dashboard" */;
+			buildPhases = (
+				8BD628083088512B00C018DA /* Sources */,
+				8BD628093088512B00C018DA /* Frameworks */,
+				DA5B00000000000000000004 /* Embed App Extensions */,
+				DA7C0000000000000000000D /* Embed Watch Content */,
+				8BD6280A3088512B00C018DA /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DA5B0000000000000000000C /* PBXTargetDependency */,
+				DA7C0000000000000000000F /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				8BD6280E3088512B00C018DA /* Home  Dashboard */,
+			);
+			name = "Home Dashboard";
+			productName = "Home  Dashboard";
+			productReference = 8BD6280C3088512B00C018DA /* Home Dashboard.app */;
+			productType = "com.apple.product-type.application";
+		};
+		DA5B00000000000000000009 /* DashboardWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DA5B0000000000000000000F /* Build configuration list for PBXNativeTarget "DashboardWidget" */;
+			buildPhases = (
+				DA5B0000000000000000000B /* Sources */,
+				DA5B0000000000000000000A /* Resources */,
+			);
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				DA5B00000000000000000008 /* DashboardWidget */,
+			);
+			name = DashboardWidget;
+			productName = DashboardWidget;
+			productReference = DA5B00000000000000000005 /* DashboardWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		DA7C00000000000000000001 /* DashboardWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DA7C00000000000000000016 /* Build configuration list for PBXNativeTarget "DashboardWatch" */;
+			buildPhases = (
+				DA7C00000000000000000014 /* Sources */,
+				DA7C00000000000000000015 /* Resources */,
+				DA7C0000000000000000000E /* Embed App Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DA7C00000000000000000010 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				DA7C00000000000000000005 /* DashboardWatch */,
+			);
+			name = DashboardWatch;
+			productName = DashboardWatch;
+			productReference = DA7C00000000000000000003 /* DashboardWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		DA7C00000000000000000002 /* DashboardWatchWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DA7C00000000000000000020 /* Build configuration list for PBXNativeTarget "DashboardWatchWidget" */;
+			buildPhases = (
+				DA7C0000000000000000001E /* Sources */,
+				DA7C0000000000000000001F /* Resources */,
+			);
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				DA7C00000000000000000006 /* DashboardWatchWidget */,
+			);
+			name = DashboardWatchWidget;
+			productName = DashboardWatchWidget;
+			productReference = DA7C00000000000000000004 /* DashboardWatchWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8BD628043088512B00C018DA /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2710;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					8BD6280B3088512B00C018DA = {
+						CreatedOnToolsVersion = 27.1;
+					};
+				};
+			};
+			buildConfigurationList = 8BD628073088512B00C018DA /* Build configuration list for PBXProject "Home Dashboard" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				"zh-Hans",
+				"zh-Hant",
+				ja,
+				ko,
+			);
+			mainGroup = 8BD628033088512B00C018DA;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 8BD6280D3088512B00C018DA /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				DA5B00000000000000000009 /* DashboardWidget */,
+				8BD6280B3088512B00C018DA /* Home Dashboard */,
+				DA7C00000000000000000001 /* DashboardWatch */,
+				DA7C00000000000000000002 /* DashboardWatchWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		8BD6280A3088512B00C018DA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+				8BDA005D30A32370000CF0D3 /* classic winner.wav in Resources */,
+				8BDA005E30A32370000CF0D3 /* digital clock digital alarm buzzer.wav in Resources */,
+				8BDA005F30A32370000CF0D3 /* morning clock.wav in Resources */,
+				8BDA006030A32370000CF0D3 /* retro game emergency.wav in Resources */,
+				8BDA006130A32370000CF0D3 /* slot machine payout.wav in Resources */,
+				8BDA006230A32370000CF0D3 /* vintage warning.wav in Resources */,
+			);
+		};
+		DA5B0000000000000000000A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		DA7C00000000000000000015 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		DA7C0000000000000000001F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8BD628083088512B00C018DA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+		DA5B0000000000000000000B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+				DA6C00000000000000000008 /* WeatherIconStyle.swift in Sources */,
+				DA6C00000000000000000006 /* WeatherWidgetCache.swift in Sources */,
+				DA6C00000000000000000004 /* WeatherModel.swift in Sources */,
+				DA6C00000000000000000002 /* AppLanguage.swift in Sources */,
+				DA5B00000000000000000002 /* LunarDateFormatter.swift in Sources */,
+			);
+		};
+		DA7C00000000000000000014 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+				DA7C00000000000000000009 /* WatchWeatherSnapshot.swift in Sources */,
+			);
+		};
+		DA7C0000000000000000001E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+				DA7C0000000000000000000A /* WatchWeatherSnapshot.swift in Sources */,
+			);
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DA5B0000000000000000000C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DA5B00000000000000000009 /* DashboardWidget */;
+			targetProxy = DA5B00000000000000000003 /* PBXContainerItemProxy */;
+		};
+		DA7C0000000000000000000F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DA7C00000000000000000001 /* DashboardWatch */;
+			targetProxy = DA7C00000000000000000011 /* PBXContainerItemProxy */;
+		};
+		DA7C00000000000000000010 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DA7C00000000000000000002 /* DashboardWatchWidget */;
+			targetProxy = DA7C00000000000000000012 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		8BD628153088512E00C018DA /* Debug configuration for PBXProject "Home Dashboard" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 4UBM8V6T25;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		8BD628163088512E00C018DA /* Release configuration for PBXProject "Home Dashboard" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 4UBM8V6T25;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		8BD628183088512E00C018DA /* Debug configuration for PBXNativeTarget "Home Dashboard" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "";
+				CODE_SIGN_ENTITLEMENTS = "Home  Dashboard/Home Dashboard.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 4;
+				DEVELOPMENT_TEAM = 4UBM8V6T25;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Home--Dashboard-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Sky&Time";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Used to display local weather conditions.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "quanjiweng.Home--Dashboard";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8BD628193088512E00C018DA /* Release configuration for PBXNativeTarget "Home Dashboard" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "";
+				CODE_SIGN_ENTITLEMENTS = "Home  Dashboard/Home Dashboard.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 4;
+				DEVELOPMENT_TEAM = 4UBM8V6T25;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Home--Dashboard-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Sky&Time";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Used to display local weather conditions.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "quanjiweng.Home--Dashboard";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		DA5B0000000000000000000D /* Debug configuration for PBXNativeTarget "DashboardWidget" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 4;
+				DEVELOPMENT_TEAM = 4UBM8V6T25;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DashboardWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = DashboardWidget;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "quanjiweng.Home--Dashboard.DashboardWidget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) WIDGET_EXTENSION";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		DA5B0000000000000000000E /* Release configuration for PBXNativeTarget "DashboardWidget" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 4;
+				DEVELOPMENT_TEAM = 4UBM8V6T25;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DashboardWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = DashboardWidget;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "quanjiweng.Home--Dashboard.DashboardWidget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) WIDGET_EXTENSION";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		DA7C00000000000000000017 /* Debug configuration for PBXNativeTarget "DashboardWatch" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = DashboardWatch/DashboardWatch.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 4;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Sky&Time";
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "quanjiweng.Home--Dashboard";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "quanjiweng.Home--Dashboard.watchkitapp";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		DA7C00000000000000000018 /* Release configuration for PBXNativeTarget "DashboardWatch" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = DashboardWatch/DashboardWatch.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 4;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Sky&Time";
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "quanjiweng.Home--Dashboard";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "quanjiweng.Home--Dashboard.watchkitapp";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		DA7C00000000000000000021 /* Debug configuration for PBXNativeTarget "DashboardWatchWidget" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = DashboardWatch/DashboardWatch.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 4;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DashboardWatchWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Sky&Time";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "quanjiweng.Home--Dashboard.watchkitapp.DashboardWatchWidget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		DA7C00000000000000000022 /* Release configuration for PBXNativeTarget "DashboardWatchWidget" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = DashboardWatch/DashboardWatch.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 4;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DashboardWatchWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Sky&Time";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "quanjiweng.Home--Dashboard.watchkitapp.DashboardWatchWidget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		8BD628073088512B00C018DA /* Build configuration list for PBXProject "Home Dashboard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8BD628153088512E00C018DA /* Debug configuration for PBXProject "Home Dashboard" */,
+				8BD628163088512E00C018DA /* Release configuration for PBXProject "Home Dashboard" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		8BD628173088512E00C018DA /* Build configuration list for PBXNativeTarget "Home Dashboard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8BD628183088512E00C018DA /* Debug configuration for PBXNativeTarget "Home Dashboard" */,
+				8BD628193088512E00C018DA /* Release configuration for PBXNativeTarget "Home Dashboard" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		DA5B0000000000000000000F /* Build configuration list for PBXNativeTarget "DashboardWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DA5B0000000000000000000D /* Debug configuration for PBXNativeTarget "DashboardWidget" */,
+				DA5B0000000000000000000E /* Release configuration for PBXNativeTarget "DashboardWidget" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		DA7C00000000000000000016 /* Build configuration list for PBXNativeTarget "DashboardWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DA7C00000000000000000017 /* Debug configuration for PBXNativeTarget "DashboardWatch" */,
+				DA7C00000000000000000018 /* Release configuration for PBXNativeTarget "DashboardWatch" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		DA7C00000000000000000020 /* Build configuration list for PBXNativeTarget "DashboardWatchWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DA7C00000000000000000021 /* Debug configuration for PBXNativeTarget "DashboardWatchWidget" */,
+				DA7C00000000000000000022 /* Release configuration for PBXNativeTarget "DashboardWatchWidget" */,
+			);
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 8BD628043088512B00C018DA /* Project object */;
+	validationLevel = 1;
+}
