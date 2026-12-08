@@ -13,10 +13,7 @@ struct IntervalChimeEditor: View {
         List {
             Section {
                 Button {
-                    var draft = IntervalChimeRule()
-                    draft.layers[0].name = String(localized: LocalizedStringResource("Focus", locale: locale))
-                    draft.layers[1].name = String(localized: LocalizedStringResource("Break", locale: locale))
-                    editingRule = draft
+                    editingRule = IntervalChimeRule()
                 } label: {
                     Label("Add Plan", systemImage: "plus")
                 }
@@ -291,11 +288,11 @@ private struct IntervalChimeRuleEditor: View {
                                 .foregroundStyle(.secondary)
                                 .accessibilityLabel("Voice Announcement")
                         }
-                        if period.name.isEmpty {
+                        if index > 1 && period.name.isEmpty {
                             Text(title)
                         } else {
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(period.name).lineLimit(1)
+                                Text(verbatim: period.displayName(periodIndex: index, locale: locale)).lineLimit(1)
                                 Text(title).font(.caption).foregroundStyle(.secondary)
                             }
                         }
@@ -414,7 +411,9 @@ private struct IntervalChimePeriodEditor: View {
         self.title = title
         self.periodIndex = periodIndex
         _period = period
-        _draft = State(initialValue: period.wrappedValue)
+        var draft = period.wrappedValue
+        draft.name = draft.customName(periodIndex: periodIndex)
+        _draft = State(initialValue: draft)
     }
 
     var body: some View {
@@ -423,7 +422,9 @@ private struct IntervalChimePeriodEditor: View {
                 HStack {
                     Text("Name:")
                         .accessibilityHidden(true)
-                    TextField("Period Name", text: $draft.name)
+                    TextField("Period Name", text: $draft.name, prompt: Text(verbatim:
+                        IntervalChimeRule.Layer.defaultName(periodIndex: periodIndex, locale: locale)
+                    ))
                         .padding(12)
                         .background(Color.primary.opacity(0.055), in: RoundedRectangle(cornerRadius: 12))
                 }

@@ -216,7 +216,7 @@ final class AlarmTimerStore: ObservableObject {
         }
         Task {
             for alarm in alarms where alarm.isAnnouncementEnabled {
-                await AnnouncementAudio.upgradeMix(for: alarm.id, text: alarm.announcement, ringtone: alarm.soundName)
+                await updateStoredAlarmAnnouncement(alarm)
             }
             for timer in timers where timer.isAnnouncementEnabled {
                 await AnnouncementAudio.upgradeMix(for: timer.id, text: timer.announcement, ringtone: timer.soundName)
@@ -312,6 +312,31 @@ final class AlarmTimerStore: ObservableObject {
         AnnouncementAudio.remove(for: id)
         persistAlarms()
         ReminderConflicts.refresh()
+    }
+
+    private func updateStoredAlarmAnnouncement(_ alarm: DashboardAlarm) async {
+        let name = alarm.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard alarm.usesDefaultAnnouncement == true, !name.isEmpty,
+              alarm.announcement == "It is now \(name) time" else {
+            await AnnouncementAudio.upgradeMix(for: alarm.id, text: alarm.announcement, ringtone: alarm.soundName)
+            return
+        }
+
+        let locale = Locale(identifier: "en")
+        let text = namedTimeAnnouncement(name, locale: locale)
+        guard let index = alarms.firstIndex(where: { $0.id == alarm.id }),
+              alarms[index] == alarm,
+              let prepared = try? await AnnouncementAudio.prepare(
+                for: alarm.id, text: text, ringtone: alarm.soundName, locale: locale
+              ),
+              let currentIndex = alarms.firstIndex(where: { $0.id == alarm.id }),
+              alarms[currentIndex] == alarm else { return }
+
+        alarms[currentIndex].announcement = prepared
+        persistAlarms()
+        if alarm.enabled {
+            ReminderConflicts.refresh()
+        }
     }
 
     private func persistAlarms() {

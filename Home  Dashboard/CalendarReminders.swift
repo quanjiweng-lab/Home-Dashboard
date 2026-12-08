@@ -460,6 +460,11 @@ struct CalendarReminderList: View {
                     }
                 }
             }
+            .safeAreaInset(edge: .top, spacing: 0) {
+                NotificationSoundDurationWarning(
+                    message: "Due to system limitations, event reminder sounds can play for a maximum of 30 seconds."
+                )
+            }
             .navigationTitle("Calendar Events")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

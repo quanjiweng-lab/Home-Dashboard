@@ -48,11 +48,21 @@ struct AdaptiveWeatherView: View {
 
     var body: some View {
         if severity != .none && (selectedStyle.isSkeuomorphic || selectedStyle == .emoji) {
+            let alertColor: Color = severity == .danger ? .red : .yellow
+            let iconSize = symbolPointSize ?? 42
             Image(systemName: WeatherIconStyle.displaySymbol(for: symbolName))
                 .symbolRenderingMode(.monochrome)
-                .foregroundStyle(severity == .danger ? Color.red : Color.yellow)
-                .font(.system(size: symbolPointSize ?? 42))
+                .foregroundStyle(alertColor)
+                .font(.system(size: iconSize))
                 .frame(height: height * 1.5)
+                .overlay(alignment: .center) {
+                    Image(systemName: "exclamationmark")
+                        .font(.system(size: iconSize * 0.26, weight: .bold))
+                        .foregroundStyle(alertColor)
+                        .frame(width: iconSize * 0.4, height: iconSize * 0.4)
+                        .background(.black.opacity(0.85), in: Circle())
+                        .accessibilityHidden(true)
+                }
         } else if selectedStyle == .emoji {
             let emoji = Text(WeatherIconStyle.emoji(for: symbolName))
                 .font(.system(size: symbolPointSize ?? 42))

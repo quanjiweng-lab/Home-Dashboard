@@ -2376,6 +2376,93 @@
         }
       }
     },
+    "Due to system limitations, alarm sounds can play for a maximum of 30 seconds." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "システムの制限により、アラーム音の再生は最大30秒です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시스템 제한으로 인해 알람 소리는 최대 30초 동안 재생됩니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "受系统限制，闹钟声音提醒时长最长为 30 秒。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "受系統限制，鬧鐘聲音提醒最長為 30 秒。"
+          }
+        }
+      }
+    },
+    "Due to system limitations, event reminder sounds can play for a maximum of 30 seconds." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "システムの制限により、予定の通知音の再生は最大30秒です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시스템 제한으로 인해 일정 알림 소리는 최대 30초 동안 재생됩니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "受系统限制，事项声音提醒时长最长为 30 秒。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "受系統限制，事項聲音提醒最長為 30 秒。"
+          }
+        }
+      }
+    },
+    "Due to system limitations, timer sounds can play for a maximum of 30 seconds." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "システムの制限により、タイマー音の再生は最大30秒です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시스템 제한으로 인해 타이머 소리는 최대 30초 동안 재생됩니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "受系统限制，计时器声音提醒时长最长为 30 秒。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "受系統限制，計時器聲音提醒最長為 30 秒。"
+          }
+        }
+      }
+    },
     "Easter Monday" : {
       "localizations" : {
         "ja" : {
@@ -4031,7 +4118,7 @@
         }
       }
     },
-    "It is now %@ time" : {
+    "It is %@ time" : {
       "localizations" : {
         "ja" : {
           "stringUnit" : {

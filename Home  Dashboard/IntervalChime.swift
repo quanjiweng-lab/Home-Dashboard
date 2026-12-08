@@ -31,12 +31,27 @@ struct IntervalChimeRule: Identifiable, Codable, Equatable {
             set { audio = newValue }
         }
 
-        func displayName(periodIndex: Int, locale: Locale) -> String {
+        func customName(periodIndex: Int) -> String {
             let custom = name.trimmingCharacters(in: .whitespacesAndNewlines)
-            if !custom.isEmpty { return custom }
+            guard !custom.isEmpty, (0...1).contains(periodIndex) else { return custom }
+
+            // Older plans stored the translated default as the name.
+            let defaultLocales = ["en", "zh-Hans", "zh-Hant", "ko", "ja"]
+            let isSavedDefault = defaultLocales.contains {
+                custom == Self.defaultName(periodIndex: periodIndex, locale: Locale(identifier: $0))
+            }
+            return isSavedDefault ? "" : custom
+        }
+
+        func displayName(periodIndex: Int, locale: Locale) -> String {
+            let custom = customName(periodIndex: periodIndex)
+            return custom.isEmpty ? Self.defaultName(periodIndex: periodIndex, locale: locale) : custom
+        }
+
+        static func defaultName(periodIndex: Int, locale: Locale) -> String {
             switch periodIndex {
-            case 0: return String(localized: LocalizedStringResource("First Period", locale: locale))
-            case 1: return String(localized: LocalizedStringResource("Second Period", locale: locale))
+            case 0: return String(localized: LocalizedStringResource("Focus", locale: locale))
+            case 1: return String(localized: LocalizedStringResource("Break", locale: locale))
             case 2: return String(localized: LocalizedStringResource("Third Period", locale: locale))
             default: return String(localized: LocalizedStringResource("Period \(periodIndex + 1)", locale: locale))
             }
@@ -168,7 +183,7 @@ struct IntervalChimeAudio: Codable, Equatable {
 
 func namedTimeAnnouncement(_ title: String, locale: Locale, quoteName: Bool = false) -> String {
     let name = quoteName ? "“\(title)”" : title
-    return String(localized: LocalizedStringResource("It is now \(name) time", locale: locale))
+    return String(localized: LocalizedStringResource("It is \(name) time", locale: locale))
 }
 
 func alarmTimeAnnouncement(for date: Date, locale: Locale, uses24HourTime: Bool, timeZone: TimeZone = .current) -> String {

@@ -339,12 +339,24 @@ struct ClockCard: View {
 }
 
 private struct BatteryIndicator: View {
+    @Environment(\.theme) private var theme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let showsUnavailableLevel: Bool
     @State private var level: Float = -1
     @State private var batteryState: UIDevice.BatteryState = .unknown
 
     var body: some View {
         HStack(spacing: 4) {
+            if theme.id == AppTheme.rainbowID && (level >= 0 || showsUnavailableLevel) {
+                TimelineView(.animation(minimumInterval: 0.5, paused: reduceMotion)) { context in
+                    let phase = Int(context.date.timeIntervalSinceReferenceDate * 2)
+                    Circle()
+                        .fill(theme.accent)
+                        .frame(width: 6, height: 6)
+                        .opacity(reduceMotion || phase.isMultiple(of: 2) ? 1 : 0)
+                }
+                .accessibilityHidden(true)
+            }
             if level >= 0 {
                 Image(systemName: batterySymbol(for: level))
                 if batteryState == .charging || batteryState == .full {
@@ -608,6 +620,29 @@ extension View {
     }
 }
 
+struct NotificationSoundDurationWarning: View {
+    @Environment(\.colorScheme) private var colorScheme
+    let message: LocalizedStringKey
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Image(systemName: "exclamationmark.triangle.fill")
+                .accessibilityHidden(true)
+            Text(message)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .font(.footnote)
+        .foregroundStyle(
+            (colorScheme == .dark ? Color.yellow : Color(red: 0.45, green: 0.35, blue: 0))
+                .opacity(0.85)
+        )
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 20)
+        .padding(.vertical, 8)
+        .background(.background)
+    }
+}
+
 private struct AlarmSheet: View {
     @ObservedObject var store: AlarmTimerStore
     @Environment(\.dismiss) private var dismiss
@@ -743,6 +778,11 @@ private struct AlarmSheet: View {
                             .foregroundStyle(Color.green)
                     }
                 }
+            }
+            .safeAreaInset(edge: .top, spacing: 0) {
+                NotificationSoundDurationWarning(
+                    message: "Due to system limitations, alarm sounds can play for a maximum of 30 seconds."
+                )
             }
             .navigationTitle("Alarm")
             .navigationBarTitleDisplayMode(.inline)
@@ -1221,6 +1261,11 @@ private struct TimerSheet: View {
                             .foregroundStyle(Color.green)
                     }
                 }
+            }
+            .safeAreaInset(edge: .top, spacing: 0) {
+                NotificationSoundDurationWarning(
+                    message: "Due to system limitations, timer sounds can play for a maximum of 30 seconds."
+                )
             }
             .navigationTitle("Timer")
             .navigationBarTitleDisplayMode(.inline)
